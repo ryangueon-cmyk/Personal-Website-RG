@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Gueon — Operations Professional</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f8f6;
+      --surface: #ffffff;
+      --accent: #2c5f8a;
+      --accent-light: #e8f1f8;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --tag-bg: #eef2f7;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    header p.tagline {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .contact-row a { color: #fff; }
+    .contact-row span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── Layout ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    section { margin-bottom: 52px; }
+
+    h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+    }
+
+    /* ── Summary ── */
+    .summary-text {
+      font-size: 1.05rem;
+      color: #374151;
+      max-width: 680px;
+    }
+
+    /* ── Timeline ── */
+    .timeline { display: flex; flex-direction: column; gap: 32px; }
+
+    .job {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      position: relative;
+    }
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 20px;
+      bottom: 20px;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .job-company { font-size: 1.05rem; font-weight: 700; }
+    .job-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .job-title-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .job-title { font-size: 0.95rem; color: var(--accent); font-weight: 600; }
+    .job-location { font-size: 0.82rem; color: var(--muted); }
+
+    .job ul { padding-left: 18px; }
+    .job ul li {
+      font-size: 0.93rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .job ul li::marker { color: var(--accent); }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 20px;
+      border: 1px solid #cddcec;
+    }
+
+    /* ── Education & Certs ── */
+    .edu-grid { display: flex; flex-direction: column; gap: 18px; }
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .edu-title { font-weight: 700; font-size: 0.95rem; }
+    .edu-sub { font-size: 0.85rem; color: var(--muted); }
+    .edu-badge {
+      font-size: 0.75rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 540px) {
+      .job { padding: 18px 20px; }
+      .job-header, .job-title-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ryan Gueon</h1>
+  <p class="tagline">Operations professional with five years driving efficiency through systems design, cross-functional coordination, and risk mitigation.</p>
+  <div class="contact-row">
+    <span>📍 Los Angeles, CA</span>
+    <span>📧 <a href="mailto:ryangueon@gmail.com">ryangueon@gmail.com</a></span>
+    <span>📞 <a href="tel:7145144702">(714) 514-4702</a></span>
+    <span>🔗 <a href="https://www.linkedin.com/in/ryan-gueon-1b1582195" target="_blank">LinkedIn</a></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Summary -->
+  <section>
+    <h2>Summary</h2>
+    <p class="summary-text">
+      Five years improving complex operations through systems design, cross-functional coordination,
+      risk mitigation, and driving teams to deliver on time.
+    </p>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2>Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">Pace Recovery Center</span>
+          <span class="job-date">May 2023 – Present</span>
+        </div>
+        <div class="job-title-row">
+          <span class="job-title">Operations Manager</span>
+          <span class="job-location">Newport Beach, CA</span>
+        </div>
+        <ul>
+          <li>Redesigned primary scheduling and documentation systems, introducing automation and templates that cut scheduling errors by 35% and saved over 10 staff hours weekly.</li>
+          <li>Built software-driven Jira dashboards exposing workforce, budget, and outcome trends, giving leadership access to over 5 new operational insights.</li>
+          <li>Directed workforce operations for over 40 employees using TCP Humanity and Heartland Payroll, maintaining 100% on-time payroll and full labor-policy compliance.</li>
+          <li>Ran monthly budget variance analyses across six service lines, identifying cost-reduction opportunities that lowered supply spending by 12% annually.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">Rossmoor Community Services District</span>
+          <span class="job-date">June 2021 – May 2023</span>
+        </div>
+        <div class="job-title-row">
+          <span class="job-title">Operations Manager</span>
+          <span class="job-location">Los Alamitos, CA</span>
+        </div>
+        <ul>
+          <li>Flagged and resolved over 25 operational risks during facility upgrades, reducing construction-related delays by 20%.</li>
+          <li>Converted over 100 monthly repair requests into structured work orders, improving turnaround time and alignment with housing standards.</li>
+          <li>Built standardized workflows for tracking repairs and service outcomes, improving cross-department communication and accountability.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">Gold Painting</span>
+          <span class="job-date">April 2020 – January 2021</span>
+        </div>
+        <div class="job-title-row">
+          <span class="job-title">Sales Coordinator</span>
+          <span class="job-location">Remote, USA</span>
+        </div>
+        <ul>
+          <li>Wrote and tested outreach messaging across email, phone, and SMS to increase engagement, improve response rates, and accelerate deal movement.</li>
+          <li>Served as the primary customer contact for 62 projects, ensuring clear expectations, timely updates, and consistent follow-through across the sales cycle.</li>
+          <li>Tracked pipeline activity from quote to completion, maintaining 100% accuracy in customer records, contracts, and job documentation to support reliable forecasting.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">ADP (Automatic Data Processing, Inc.)</span>
+          <span class="job-date">January 2020 – March 2020</span>
+        </div>
+        <div class="job-title-row">
+          <span class="job-title">Data Management Intern</span>
+          <span class="job-location">La Palma, CA</span>
+        </div>
+        <ul>
+          <li>Audited over 5,000 digital and physical files for accuracy and completeness, mitigating compliance risks and ensuring alignment with HR/SOX regulations.</li>
+          <li>Managed and organized confidential client and employee files, ensuring accurate digital records.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <span class="skill-tag">Jira</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Power BI</span>
+      <span class="skill-tag">Microsoft Excel</span>
+      <span class="skill-tag">Microsoft PowerPoint</span>
+      <span class="skill-tag">Microsoft Outlook</span>
+      <span class="skill-tag">ADP</span>
+      <span class="skill-tag">ServiceNow</span>
+      <span class="skill-tag">HRIS Systems</span>
+      <span class="skill-tag">EMR Systems</span>
+      <span class="skill-tag">RCM Fundamentals</span>
+      <span class="skill-tag">SaaS Training</span>
+      <span class="skill-tag">Detail-Oriented</span>
+      <span class="skill-tag">Cross-Functional Coordination</span>
+      <span class="skill-tag">Strong Prioritization</span>
+      <span class="skill-tag">Fast-Paced Environments</span>
+    </div>
+  </section>
+
+  <!-- Education & Certifications -->
+  <section>
+    <h2>Education &amp; Certifications</h2>
+    <div class="edu-grid">
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Bachelor of Science in Public Health</div>
+          <div class="edu-sub">California State University, Fullerton</div>
+        </div>
+        <span class="edu-badge">Degree</span>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Jira Certification</div>
+          <div class="edu-sub">Project Management Institute</div>
+        </div>
+        <span class="edu-badge">Certification</span>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Technical Support Fundamentals</div>
+          <div class="edu-sub">Grow with Google</div>
+        </div>
+        <span class="edu-badge">Certification</span>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-title">Human Resources: Payroll Certification</div>
+          <div class="edu-sub">The Human Resource Certification Institute</div>
+        </div>
+        <span class="edu-badge">Certification</span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Ryan Gueon &mdash; Los Angeles, CA
+</footer>
+
+</body>
+</html>
